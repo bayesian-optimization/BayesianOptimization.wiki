@@ -12,7 +12,7 @@ This package was motivated by hyper-parameter optimization of machine leaning al
 * Global optimization class:
     * Takes a multivariate function f(x1,...,xn), together with lower and upper bounds for each variable        ( {'x1' : (x1_min, x1_max), ..., 'xn' : (xn_min, xn_max)} ) as parameters and uses gaussian processes together with acquisition functions to efficiently search the parameter space in search for the global maximum.
     * The object initializes the process at random points, however the user has the option to pass extra initialization points.
-    * Log scale search is available for sharply peaked function near zero, or for upper_bound/lower_bound >> 1.
+    * Log scale search is available for sharply peaked functions near zero, or for upper_bound/lower_bound >> 1.
 
 * Gaussian process class:
     * Fits a gaussian process to data set.
