@@ -7,25 +7,23 @@ This package was motivated by hyper-parameter optimization of machine leaning al
 **Disclaimer:** This project is under active development, some of its functionalities and sintaxes are bound to change, sometimes dramatically. If you find a bug, or anything that needs correction, please let me know.
 
 ***
-### **Layout**
+## **LAYOUT**
 
-* Global optimization class:
-    * Takes a multivariate function f(x1,...,xn), together with lower and upper bounds for each variable        ( {'x1' : (x1_min, x1_max), ..., 'xn' : (xn_min, xn_max)} ) as parameters and uses gaussian processes together with acquisition functions to efficiently search the parameter space in search for the global maximum.
-    * The object initializes the process at random points, however the user has the option to pass extra initialization points.
-    * Log scale search is available for sharply peaked functions near zero, or for upper_bound/lower_bound >> 1.
+### bayes_opt object
 
-* Gaussian process class:
-    * Fits a gaussian process to data set.
-    * Currently the prior mean is taken to be zero. Marginalizing over it is in the 'to do' list.
-    * ...
+This is the main object in this package. It takes arguments an arbitrary function, and a dictionary of parameters (keys) and bounds for the search for each parameter (values), and attempts to find a global maximum of the target function in an effective way by leveraging exploration and expectation.
 
-* Kernels
-    * Squared exponential and ARD Matern are supported, but the user is free to pass a custom kernel function.
-    * The kernel parameters are ignored when using GP.best_fit
+bayes_opt( f, pbounds, verbose=1 )
 
-* Acquisition Functions
-    * Probability of Improvement, Expected Improvement and Upper Confidence Bound are supported. Again, the user can pass a custom ac function.
+Parameters: 
+* f: A function that returns a real number, e.g.: f = lambda x, y: -x**2 - (y-1)**2
+* pbounds: A dictionary with parameters as keys and a tuple with the minimum and maximum value for each during search time, e.g.: pbounds = {'x': (x_min, x_max), 'y': (y_min, y_max)}
+* verbose: controls level of verbosity.
 
-* Magic Box class
-    * Automatic cross validation optimizer... under development.
+Methods:
+* initialize(points_dict): A method that allows the user to pass known function values and their corresponding coordinates to the optimizer object prior to the optimization procedure. Usage: self.initialize({-1: {'x': 0, 'y': 0}, -4: {'x': 2, 'y': 0}})
+* explore(points_dict): A method that allows the user to pass a list of points that the optimizer must explore during the procedure. These points will be evaluated at the beginning of the process and can help save time. Usage: self.explore({'x': [-1, 1, 2], 'y': [0, -3, 1]})
+* maximize(init_points=5, restarts=50, n_iter=25, acq='ei', \**gp_params): The main method. Takes as parameters the number of random points to initialize the function at. The number of times to restart at random locations when maximizing the acquisition function (greedy).  The number of times the algorithm will run. The acquisition function to be used. And any parameters that will be passed to the sklearn gaussian process object.
+
+
 
